@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Simple HTML Code</title>
+  <style>
+    #content{
+      height: 100%;
+      width: 100%;
+      display: grid;
+    }
+  </style>
+</head>
+<body>
+<h1>Welcome to Simple HTML Code</h1>
+<button id="btn">Click me!</button>
+<button id="btn-ajax">Click me -AJAX!</button>
+<div id="content"></div>
+
+<script src="jquery-3.7.1.min.js"></script>
+<script>
+  $('#btn').click(function () {
+    var http = new XMLHttpRequest();
+    http.open('GET','https://jsonplaceholder.typicode.com/posts');
+    http.send();
+    http.onreadystatechange = function (){
+      if(http.readyState===4 && http.status===200){
+        console.log(http.responseText);
+        var data = JSON.parse(http.responseText);
+        for (var i=0; i<data.length;i++){
+          console.log(data[i]);
+          $('#content').append('<h3>'+data[i].title+'</h3><p>'+data[i].body+'</p>');
+        }
+      }
+      // else if(http.status===4 && http.status!==200){
+      //   console.log('Error occours');
+      // }else if(http.readyState<4){
+      //   console.log("Loading...")
+      // }
+    }
+  });
+
+
+  $('#btn-ajax').click(function () {
+    console.log("stsrt")
+    $.ajax({
+      url:'https://jsonplaceholder.typicode.com/posts',
+      method:'GET',
+      async:false,
+      success:function (response){
+        console.log(response)
+      },
+      error:function (){
+        console.log("Error occouring...")
+      }
+    })
+    console.log("end")
+  });
+</script>
+</body>
+</html>
